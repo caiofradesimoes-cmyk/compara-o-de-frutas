@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classificador de Frutas por Maturação</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Classificação de Frutas por Maturação</h1>
+    <p>
+      Aplicação baseada em espaço matricial e produto interno do traço
+      para identificar frutas maduras a partir de imagens.
+    </p>
+  </header>
+
+  <main class="container">
+
+    <!-- Imagem da fruta a ser analisada -->
+    <section class="card">
+      <h2>Imagem da Fruta para Análise</h2>
+
+      <input
+        type="file"
+        id="input-fruta-teste"
+        accept="image/*"
+      />
+
+      <div class="preview">
+        <canvas id="canvas-fruta-teste"></canvas>
+      </div>
+    </section>
+
+    <!-- Banco de imagens de referência -->
+    <section class="card">
+      <h2>Banco de Frutas de Referência</h2>
+
+      <input
+        type="file"
+        id="input-frutas-banco"
+        accept="image/*"
+        multiple
+      />
+
+      <div class="preview-list" id="lista-frutas">
+        <!-- canvases das frutas de referência serão inseridos via JS -->
+      </div>
+    </section>
+
+    <!-- Ação principal -->
+    <section class="card actions">
+      <button id="btn-analisar">
+        Analisar Maturação
+      </button>
+    </section>
+
+    <!-- Resultado -->
+    <section class="card resultado">
+      <h2>Resultado da Análise</h2>
+
+      <p id="resultado-texto">
+        Nenhuma análise realizada ainda.
+      </p>
+
+      <div class="preview vencedor">
+        <canvas id="canvas-fruta-vencedora"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      Projeto educacional — Álgebra Linear aplicada à Visão Computacional
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

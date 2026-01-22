@@ -1,0 +1,195 @@
+/* RESET E BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* VARIÁVEIS DE TEMA */
+:root {
+  --bg-main: #0b1220;
+  --bg-card: #111827;
+  --bg-soft: #1f2937;
+
+  --primary: #22c55e;      /* verde maturação */
+  --primary-hover: #16a34a;
+
+  --accent: #facc15;      /* amarelo fruta */
+  --danger: #ef4444;
+
+  --text-main: #e5e7eb;
+  --text-soft: #9ca3af;
+
+  --border: #1f2937;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+/* BODY */
+body {
+  background: radial-gradient(circle at top, #020617, var(--bg-main));
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.app-header {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 2.1rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.app-header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.6rem;
+}
+
+/* CARDS */
+.card {
+  background: linear-gradient(180deg, var(--bg-card), var(--bg-soft));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #f9fafb;
+}
+
+/* INPUT FILE */
+input[type="file"] {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #020617;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+input[type="file"]:hover {
+  border-color: var(--primary);
+}
+
+/* PREVIEW */
+.preview {
+  margin-top: 1rem;
+  background-color: #020617;
+  border-radius: 14px;
+  padding: 1rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview canvas {
+  max-width: 100%;
+  border-radius: 10px;
+  background-color: white;
+}
+
+/* LISTA DE FRUTAS */
+.preview-list {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.8rem;
+}
+
+.preview-list canvas {
+  width: 100%;
+  background-color: white;
+  border-radius: 10px;
+  padding: 0.35rem;
+}
+
+/* AÇÕES */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+button {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--primary-hover)
+  );
+  color: #020617;
+  border: none;
+  padding: 0.9rem 2.4rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 15px 40px rgba(34, 197, 94, 0.6);
+}
+
+/* RESULTADO */
+.resultado p {
+  margin-bottom: 1rem;
+  color: var(--text-soft);
+}
+
+.vencedor {
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 28px rgba(34, 197, 94, 0.45);
+}
+
+/* FOOTER */
+.app-footer {
+  text-align: center;
+  padding: 1.6rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 1.7rem;
+  }
+
+  .container {
+    padding: 1.4rem 1rem;
+  }
+}
+
